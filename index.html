@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111418">
+<title>Rail Defense</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="frame">
+  <div id="stage">
+    <div id="game" inert>
+      <header id="hud">
+        <span class="stat"><canvas class="icon" data-sprite="ui/coin.png" role="img" aria-label="Coins"></canvas><b id="coins"></b></span>
+        <span class="stat"><canvas class="icon" data-sprite="ui/heart.png" aria-hidden="true"></canvas><b id="leaks"></b> Leaked</span>
+        <span class="stat" id="wave"></span>
+        <button type="button" id="mute" aria-pressed="false">Mute</button>
+      </header>
+      <div id="map">
+        <canvas id="board" aria-label="Game map"></canvas>
+        <div id="toast" aria-hidden="true"></div>
+      </div>
+      <div id="panel">
+        <div class="row" id="shop"></div>
+        <div class="row">
+          <button type="button" id="upgrade"></button>
+          <button type="button" id="start"></button>
+        </div>
+      </div>
+    </div>
+    <div id="overlay" role="dialog" aria-labelledby="title">
+      <h1 id="title">Rail Defense</h1>
+      <p id="line">Buy a tower, tap a rail, then drag towers along their rails while the wave runs.</p>
+      <p id="best"></p>
+      <button type="button" id="play">Play</button>
+    </div>
+    <div id="live" class="hidden-text" aria-live="polite"></div>
+  </div>
+</main>
+<script src="data.js"></script>
+<script src="sim.js"></script>
+<script src="assets.js"></script>
+<script src="audio.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
