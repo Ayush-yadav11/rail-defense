@@ -16,8 +16,7 @@ for (let y = 0; y < H; y += TILE) {
   for (let x = 0; x < W; x += TILE) {
     const cx = x + TILE / 2, cy = y + TILE / 2;
     const onPath = DATA.map.path.some((p, i, all) => i && segmentDistance(cx, cy, ...all[i - 1], ...p) < 1);
-    const near = rails.some((r) => segmentDistance(cx, cy, ...r) < TILE);
-    cells.push({ x, y, key: onPath ? 'tiles/path.png' : near ? 'tiles/buildable.png' : null });
+    cells.push({ x, y, onPath });
   }
 }
 
@@ -208,6 +207,15 @@ function circle(x, y, radius, fill, stroke, width) {
   if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); }
 }
 
+function drawSprite(key, p, left) {
+  const image = sprite(key), { size } = DATA.assets[key];
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  if (left && image.isArt) ctx.scale(-1, 1); // art faces right; a placeholder's name must stay readable
+  ctx.drawImage(image, -size / 2, -size / 2, size, size);
+  ctx.restore();
+}
+
 function draw(alpha) {
   const look = DATA.look;
   const at = (o) => ({ x: o.px + (o.x - o.px) * alpha, y: o.py + (o.y - o.py) * alpha });
@@ -220,19 +228,21 @@ function draw(alpha) {
     const x = Math.round(c.x * sx), y = Math.round(c.y * sy);
     const w = Math.round((c.x + TILE) * sx) - x, h = Math.round((c.y + TILE) * sy) - y;
     ctx.drawImage(sprite('tiles/ground.png'), x, y, w, h);
-    if (c.key) ctx.drawImage(sprite(c.key), x, y, w, h);
+    if (c.onPath) ctx.drawImage(sprite('tiles/path.png'), x, y, w, h);
   }
   ctx.setTransform(sx, 0, 0, sy, 0, 0);
 
+  const pad = look.padSize, band = look.railHeight;
   for (const [x1, y1, x2, y2] of rails) {
+    for (const [x, y] of [[x1, y1], [x2, y2]]) ctx.drawImage(sprite('tiles/buildable.png'), x - pad / 2, y - pad / 2, pad, pad);
     const length = Math.hypot(x2 - x1, y2 - y1);
     ctx.save();
     ctx.translate(x1, y1);
     ctx.rotate(Math.atan2(y2 - y1, x2 - x1));
     ctx.beginPath();
-    ctx.rect(0, -TILE / 2, length, TILE);
+    ctx.rect(0, -band / 2, length, band);
     ctx.clip();
-    for (let d = 0; d < length; d += TILE) ctx.drawImage(sprite('ui/rail.png'), d, -TILE / 2, TILE + 1, TILE); // +1 hides the seam
+    for (let d = 0; d < length; d += TILE) ctx.drawImage(sprite('ui/rail.png'), d, -band / 2, TILE + 1, band); // +1 hides the seam
     ctx.restore();
   }
 
@@ -244,13 +254,8 @@ function draw(alpha) {
   }
 
   for (const e of g.enemies) {
-    const p = at(e), size = DATA.assets[`enemies/${e.kind}.png`].size;
-    const image = sprite(`enemies/${e.kind}.png`);
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    if (e.left && image.isArt) ctx.scale(-1, 1); // art faces right; a placeholder's name must stay readable
-    ctx.drawImage(image, -size / 2, -size / 2, size, size);
-    ctx.restore();
+    const p = at(e);
+    drawSprite(`enemies/${e.kind}.png`, p, e.left);
     if (e.hp < e.maxHp) {
       const bar = look.hpBar, x = p.x - bar.width / 2, y = p.y - bar.lift;
       ctx.fillStyle = bar.back;
@@ -262,8 +267,7 @@ function draw(alpha) {
   }
 
   for (const t of g.towers) {
-    const p = at(t), key = `towers/${t.kind}${t.level ? '-l' + (t.level + 1) : ''}.png`, { size } = DATA.assets[key];
-    ctx.drawImage(sprite(key), p.x - size / 2, p.y - size / 2, size, size);
+    drawSprite(`towers/${t.kind}${t.level ? '-l' + (t.level + 1) : ''}.png`, at(t), t.left);
   }
 
   for (const s of g.shots) {

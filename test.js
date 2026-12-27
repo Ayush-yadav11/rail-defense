@@ -149,14 +149,17 @@ const onTopRow = (g, x) => enemy(g, 'basic', x - map.path[0][0]);
 {
   const g = rich();
   const { range, cooldown } = DATA.towers.arrow.levels[0];
-  buyTower(g, 'arrow', 0, 288);
-  onTopRow(g, 366);
+  const tower = buyTower(g, 'arrow', 0, 288), behind = onTopRow(g, 366);
   const first = onTopRow(g, 466);
   onTopRow(g, 416 + range); // further along, but out of range
   step(g, dt);
   assert.strictEqual(g.shots[0].target, first);
   for (let i = 1; i < 1 / dt; i++) step(g, dt);
   assert(Math.abs(g.events.filter(e => e === 'shoot').length - 1 / cooldown) <= 1);
+  assert.strictEqual(tower.left, false);
+  g.enemies = [behind];
+  for (let i = 0; i <= cooldown / dt; i++) step(g, dt);
+  assert.strictEqual(tower.left, true); // turns to face what it shoots
 }
 {
   const g = rich();

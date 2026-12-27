@@ -125,6 +125,8 @@ const DATA = {
 
   look: {
     spriteDetail: 2, // art is kept at this many pixels per world unit, enough for sharp phone screens
+    railHeight: 96, // the track fills about a quarter of the art's height
+    padSize: 96, // the pad at each end of a rail
     hpBar: { width: 48, height: 7, lift: 40, back: '#1b1f1b', fill: '#7be07b' }, // lift: above the enemy's centre
     slowed: { color: '#8fd3ff', width: 5, radius: 30 },
     blast: { time: 0.3, color: '#ffb347' }, // cannon splash

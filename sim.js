@@ -58,7 +58,7 @@ function buyTower(g, kind, railIndex, t) {
   if (isOver(g) || g.coins < cost || spot === null) return null;
   g.coins -= cost;
   const p = railPoint(railIndex, spot);
-  const tower = { kind, level: 0, rail: railIndex, t: spot, x: p.x, y: p.y, px: p.x, py: p.y, cooldown: 0 };
+  const tower = { kind, level: 0, rail: railIndex, t: spot, x: p.x, y: p.y, px: p.x, py: p.y, cooldown: 0, left: false };
   g.towers.push(tower);
   return tower;
 }
@@ -173,6 +173,7 @@ function fireTower(g, tower, dt) {
     return;
   }
   const target = near.reduce((a, b) => (b.dist > a.dist ? b : a));
+  tower.left = target.x < tower.x;
   g.shots.push({ kind: tower.kind, x: tower.x, y: tower.y, px: tower.x, py: tower.y, target,
     tx: target.x, ty: target.y, damage: level.damage, splash: level.splash });
 }
