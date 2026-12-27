@@ -101,10 +101,17 @@ const DATA = {
   },
 
   // Sprite files, under assets/. size is the square box it draws into, color is for the placeholder.
+  // -l2 and -l3 are the tower after its first and second upgrade.
   assets: {
     'towers/arrow.png': { size: 128, color: '#3f8f4f' },
+    'towers/arrow-l2.png': { size: 128, color: '#3f8f4f' },
+    'towers/arrow-l3.png': { size: 128, color: '#3f8f4f' },
     'towers/cannon.png': { size: 128, color: '#a8472f' },
+    'towers/cannon-l2.png': { size: 128, color: '#a8472f' },
+    'towers/cannon-l3.png': { size: 128, color: '#a8472f' },
     'towers/frost.png': { size: 128, color: '#3a7fb5' },
+    'towers/frost-l2.png': { size: 128, color: '#3a7fb5' },
+    'towers/frost-l3.png': { size: 128, color: '#3a7fb5' },
     'enemies/basic.png': { size: 64, color: '#b5642a' },
     'enemies/fast.png': { size: 64, color: '#b8a01f' },
     'enemies/armored.png': { size: 64, color: '#5d5f73' },
@@ -118,16 +125,6 @@ const DATA = {
 
   look: {
     spriteDetail: 2, // art is kept at this many pixels per world unit, enough for sharp phone screens
-    // One per tower level: how much of the 128 box the sprite fills, the ring around it, and the pips under it.
-    levels: [
-      { scale: 0.78, ring: null, pips: 0 },
-      { scale: 0.89, ring: '#dfe6ee', pips: 1 },
-      { scale: 1, ring: '#ffcf4a', pips: 2 },
-    ],
-    ringWidth: 6,
-    pipSize: 9,
-    pipGap: 26,
-    pipOutline: { color: '#111418', width: 3 },
     hpBar: { width: 48, height: 7, lift: 40, back: '#1b1f1b', fill: '#7be07b' }, // lift: above the enemy's centre
     slowed: { color: '#8fd3ff', width: 5, radius: 30 },
     blast: { time: 0.3, color: '#ffb347' }, // cannon splash

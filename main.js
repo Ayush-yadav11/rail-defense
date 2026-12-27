@@ -262,13 +262,8 @@ function draw(alpha) {
   }
 
   for (const t of g.towers) {
-    const p = at(t), level = look.levels[t.level];
-    const size = DATA.assets[`towers/${t.kind}.png`].size * level.scale;
-    ctx.drawImage(sprite(`towers/${t.kind}.png`), p.x - size / 2, p.y - size / 2, size, size);
-    if (level.ring) circle(p.x, p.y, (size - look.ringWidth) / 2, null, level.ring, look.ringWidth);
-    for (let i = 0; i < level.pips; i++) {
-      circle(p.x + (i - (level.pips - 1) / 2) * look.pipGap, p.y + size / 2, look.pipSize, level.ring, look.pipOutline.color, look.pipOutline.width);
-    }
+    const p = at(t), key = `towers/${t.kind}${t.level ? '-l' + (t.level + 1) : ''}.png`, { size } = DATA.assets[key];
+    ctx.drawImage(sprite(key), p.x - size / 2, p.y - size / 2, size, size);
   }
 
   for (const s of g.shots) {
